@@ -62,6 +62,11 @@ export const HeroVideoExperience = ({ onUnlocked, onStartAudio }) => {
       onStartAudio();
     }
 
+    // Unlock downstream cards immediately so background videos & details mount right away
+    if (onUnlocked) {
+      onUnlocked();
+    }
+
     setStage('when-click');
 
     if (video1Ref.current) {
@@ -74,12 +79,6 @@ export const HeroVideoExperience = ({ onUnlocked, onStartAudio }) => {
       video2Ref.current.play().catch(() => {
         handleVideo2Ended();
       });
-    }
-
-    if (video3Ref.current) {
-      video3Ref.current.muted = true;
-      video3Ref.current.loop = true;
-      video3Ref.current.load();
     }
   };
 
@@ -167,7 +166,6 @@ export const HeroVideoExperience = ({ onUnlocked, onStartAudio }) => {
           ref={video3Ref}
           src="/videos/afterclick.mp4"
           poster="/images/posters/poster-after.webp"
-          autoPlay
           muted
           playsInline
           loop

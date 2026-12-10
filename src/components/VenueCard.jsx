@@ -13,6 +13,7 @@ export const VenueCard = () => {
   const [wishError, setWishError] = useState('');
 
   const cardRef = useRef(null);
+  const bgVideoRef = useRef(null);
   const wishDialogRef = useRef(null);
   const wishInputRef = useRef(null);
   const sendTriggerRef = useRef(null);
@@ -21,6 +22,9 @@ export const VenueCard = () => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);
+        if (entry.isIntersecting && bgVideoRef.current && bgVideoRef.current.paused) {
+          bgVideoRef.current.play().catch(() => {});
+        }
       },
       { threshold: 0.15 }
     );
@@ -153,13 +157,14 @@ export const VenueCard = () => {
 
       {/* Pillar & Musicians Video */}
       <video
+        ref={bgVideoRef}
         src="/videos/bg-1.mp4"
         poster="/images/posters/poster-venue.webp"
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         className={`absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-1000 ease-out ${
           inView ? 'scale-100' : 'scale-105'
         }`}

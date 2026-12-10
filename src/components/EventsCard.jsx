@@ -8,11 +8,15 @@ gsap.registerPlugin(useGSAP);
 export const EventsCard = () => {
   const [inView, setInView] = useState(false);
   const cardRef = useRef(null);
+  const bgVideoRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);
+        if (entry.isIntersecting && bgVideoRef.current && bgVideoRef.current.paused) {
+          bgVideoRef.current.play().catch(() => {});
+        }
       },
       { threshold: 0.15 }
     );
@@ -89,13 +93,14 @@ export const EventsCard = () => {
 
       {/* Mogra Garlands & Elephants Video */}
       <video
+        ref={bgVideoRef}
         src="/videos/pink-gold-elephants.mp4"
         poster="/images/posters/poster-events.webp"
         autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         className={`absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-1000 ease-out ${
           inView ? 'scale-100' : 'scale-105'
         }`}
